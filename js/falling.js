@@ -84,7 +84,12 @@
       img.src = url;
     });
 
-    function baseSize() { return Math.max(54, W / columns()); }
+    function baseSize() {
+      const raw = W / columns();
+      // smaller signs on phones so there's space between them to grab & drag
+      if (W < 768) return Math.max(38, raw * 0.6);
+      return Math.max(54, raw);
+    }
 
     async function drop(item) {
       const { nw, nh } = await loadDim(item.url);
@@ -110,7 +115,7 @@
       Composite.add(engine.world, body);
     }
 
-    const TOTAL = window.innerWidth < 768 ? 10 : 18;
+    const TOTAL = window.innerWidth < 768 ? 8 : 18;
     let dropped = false;
     function rain() {
       if (dropped) return; dropped = true;
