@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Page not found — Clearway Driving School</title>
+<meta name="robots" content="noindex, follow" />
+<meta name="description" content="The page you were looking for has taken a wrong turn. Head back to Clearway Driving School to find your way." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .nf { min-height: 100svh; display: flex; flex-direction: column; }
+  .nf__bar { padding: clamp(1.1rem,2.5vw,1.6rem) 0; }
+  .nf__main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.4rem; padding-block: clamp(2rem,6vw,5rem); }
+  .nf__code { font-family: var(--font-display); line-height: .9; font-size: clamp(5.5rem, 22vw, 16rem); letter-spacing: -.02em; }
+  .nf__rule { width: clamp(160px, 40vw, 380px); height: 14px; border-radius: 999px; background: var(--primary); margin: -.4rem 0 .4rem; }
+  .nf__lead { font-size: clamp(1.15rem, 2.4vw, 1.5rem); max-width: 46ch; opacity: .85; }
+  .nf__cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .6rem; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="nf container">
+  <header class="nf__bar">
+    <a href="/" class="logo" aria-label="Clearway Driving School home">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="13" fill="#231F20"/>
+        <path d="M14 37 C 14 23, 34 27, 34 11" stroke="#FFD702" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M14 37 C 14 23, 34 27, 34 11" stroke="#231F20" stroke-width="2.4" stroke-dasharray="2 5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span class="logo__text"><span>Clearway</span><span>Driving School</span></span>
+    </a>
+  </header>
+
+  <main id="main" class="nf__main">
+    <p class="nf__code">404</p>
+    <div class="nf__rule" aria-hidden="true"></div>
+    <h1 class="display" style="font-size:clamp(1.8rem,5vw,3.2rem);line-height:1;">Looks like you took a wrong turn</h1>
+    <p class="nf__lead">That page isn't on the map. Let's get you back on the road — head home or book your first lesson.</p>
+    <div class="nf__cta">
+      <a href="/" class="btn">Back to home</a>
+      <a href="contact.html" class="btn btn--ghost">Book a lesson</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

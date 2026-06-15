@@ -35,6 +35,21 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { -webkit-font-smoothing: antialiased; text-size-adjust: 100%; scroll-behavior: auto; }
+
+/* ---- Accessibility: skip link + visible keyboard focus ---- */
+.skip-link {
+  position: fixed; top: .7rem; left: .7rem; z-index: 1000;
+  background: var(--text); color: #fff; font-weight: 700; text-decoration: none;
+  padding: .75rem 1.1rem; border-radius: 12px;
+  transform: translateY(-160%); transition: transform .2s var(--ease-out);
+}
+.skip-link:focus { transform: translateY(0); }
+/* two-tone ring (yellow + ink halo) stays visible on cream, yellow and dark photo backgrounds.
+   No border-radius here — the browser rounds the outline to each element's own radius. */
+:focus-visible {
+  outline: 3px solid var(--primary); outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgba(35,31,32,.55);
+}
 body {
   font-family: var(--font-body);
   background: var(--bg);
@@ -648,6 +663,15 @@ h3.display { font-size: clamp(1.6rem, 3vw, 2.6rem); }
 }
 @media (max-width: 560px) {
   .hero__sign { width: clamp(54px, 16vw, 74px); }
+}
+
+/* mobile tap targets — keep interactive hit areas >=44px (WCAG 2.5.8) */
+@media (max-width: 700px) {
+  .text-link { min-height: 44px; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer__col a { min-height: 44px; }
+  .footer__bottom { font-size: .92rem; row-gap: .2rem; }
+  .credit { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* reduced-motion static fallbacks (classes added by JS) */
